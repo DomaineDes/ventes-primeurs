@@ -218,12 +218,12 @@
     <section class="intro">
     <h1 class="titre-allocation">Ventes Primeurs millésime 2025</h1>
     <h1>Votre réservation, en priorité</h1>
-    <p>Les récoltes 2025 et 2026 ont été petites et nous n’aurons malheureusement pas assez de bouteilles pour satisfaire tout le monde. Nous vous proposons donc de réserver en priorité les cuvées de votre choix.</p>
+    <p>Comme vous le savez, les récoltes 2025 et 2026 n'ont pas été généreuses et les quantités seront malheureusement limitées. Nous vous proposons donc de réserver les cuvées de votre choix.</p>
 
     <h2>Comment ça se passe ?</h2>
     <ol class="liste">
       <li>Indiquez ci-dessous les quantités souhaitées. Certaines cuvées sont limitées, afin de servir le plus grand nombre.</li>
-      <li>En janvier, nous vous enverrons une proposition, selon les disponibilités.</li>
+      <li>Une fois toutes les demandes reçues, nous reviendrons vers vous dans les plus brefs délais avec une proposition.</li>
       <li>Vous aurez 7 jours pour la valider en versant un acompte de 20 %.</li>
     </ol>
     <p>Votre demande d’aujourd’hui ne vous engage pas.</p>
@@ -261,7 +261,7 @@
           <div class="field"><label for="tel">Téléphone</label><input type="tel" id="tel" name="telephone" autocomplete="tel"></div>
           <div class="field full"><label for="message">Un message, une précision ? (facultatif)</label><textarea id="message" name="message"></textarea></div>
           <div class="field full">
-  <label for="parrain">Nom de votre parrain (facultatif)</label>
+  <label for="parrain">Nom de votre parrain ou marraine (facultatif)</label>
   <input type="text" id="parrain" name="parrain" autocomplete="off">
 </div>
         </div>
@@ -274,9 +274,10 @@
           <li><strong>Attribution.</strong> Vous acceptez que les quantités proposées puissent être inférieures à votre demande.</li>
           <li><strong>Délai de réponse.</strong> Vous avez 7 jours après réception de la proposition pour la valider et verser l’acompte. Passé ce délai, les bouteilles pourront être attribuées à un autre client.</li>
           <li><strong>Paiement.</strong> Un acompte de 20 % valide la réservation. Le solde est réglé à l’enlèvement au domaine, à l’envoi, ou à la réception en point de collecte.</li>
-          <li><strong>Désistement.</strong> L’acompte versé n’est pas remboursé, sous réserve de vos droits légaux. La commande vous est réservée et vous vous engagez à la retirer, ou à la recevoir, à la date convenue avec le domaine.</li>
+          <li><strong>Désistement et rétractation.</strong> En cas de désistement, l’acompte versé n’est pas remboursé, sauf exercice du droit légal de rétractation (14 jours à compter de la réception des bouteilles). La commande vous est réservée et vous vous engagez à la retirer, ou à la recevoir, à la date convenue avec le domaine.</li>
           <li><strong>Usage personnel.</strong> Les bouteilles sont destinées à être consommées ou offertes, et non revendues.</li>
-          <li><strong>Confidentialité.</strong> Ce lien ne peut être partagé qu’avec votre filleul, sans diffusion publique (réseaux sociaux, par exemple).</li>
+          <li><strong>Confidentialité.</strong> Ce lien ne peut être partagé qu’avec vos filleuls, sans diffusion publique (réseaux sociaux, par exemple).</li>
+          <li><strong>Parrainage.</strong> Nous offrons une bouteille au parrain ou à la marraine pour chaque filleul qui ne figure pas encore dans notre fichier clients, dès que sa réservation est validée par le versement de l'acompte.</li>
         </ol>
       </div>
 
@@ -416,7 +417,7 @@
       "Montant total estimé": formatEuro(montant),
       "Charte acceptée": "Oui",
       "Fichier clients": f.fichier.checked ? "Oui" : "Non",
-      "Parrain": f.parrain.value.trim() || "—",
+      "Parrain / marraine": f.parrain.value.trim() || "—",
       "Message": f.message.value.trim() || "—"
     };
 
