@@ -241,6 +241,10 @@
           <div class="field"><label for="email">E-mail</label><input type="email" id="email" name="email" autocomplete="email" required></div>
           <div class="field"><label for="tel">Téléphone</label><input type="tel" id="tel" name="telephone" autocomplete="tel"></div>
           <div class="field full"><label for="message">Un message, une précision ? (facultatif)</label><textarea id="message" name="message"></textarea></div>
+          <div class="field full">
+  <label for="parrain">Nom de votre parrain (facultatif)</label>
+  <input type="text" id="parrain" name="parrain" autocomplete="off">
+</div>
         </div>
       </fieldset>
 
@@ -373,6 +377,7 @@
       "Commande souhaitée": recap,
       "Total de bouteilles": total,
       "Montant total estimé": formatEuro(montant),
+      "Parrain": f.parrain.value.trim() || "—",
       "Message": f.message.value.trim() || "—"
     };
 
