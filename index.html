@@ -194,6 +194,11 @@
     .price { flex: 1; text-align: left; min-width: 0; }
     .line-total { min-width: 64px; }
   }
+    .intro h2, .charte h2 { font-family: "Cormorant Garamond", serif; font-weight: 500; font-size: 1.6rem; color: var(--wine); margin: 32px 0 12px; }
+  .intro .liste, .charte ol { text-align: left; max-width: 600px; margin: 0 auto 14px; padding-left: 22px; }
+  .charte { margin-bottom: 28px; }
+  .charte li { margin-bottom: 10px; font-size: .95rem; }
+  .rgpd { font-size: .8rem; color: var(--muted); margin: -14px 0 24px; }
 </style>
 </head>
 <body>
@@ -210,13 +215,27 @@
 
   <hr class="rule">
 
-  <section class="intro">
+    <section class="intro">
     <h1 class="titre-allocation">Ventes Primeurs millésime 2025</h1>
     <h1>Votre réservation, en priorité</h1>
-    <p>Chers amis et amies du domaine, vous nous suivez fidèlement depuis plusieurs années et nous tenions à vous en remercier.</p>
-    <p>Les deux dernières récoltes, 2025 et 2026, ont été petites, et nous n’aurons malheureusement pas assez de bouteilles pour satisfaire tout le monde. Nous avons donc souhaité que ceux qui le veulent puissent réserver les bouteilles de leur choix.</p>
-    <p>Indiquez ci-dessous les quantités que vous aimeriez recevoir pour chaque cuvée. Nous reviendrons vers vous par e-mail pour confirmer votre attribution en fonction des disponibilités.</p>
-    <p>Cette réservation, pour l'instant, n'est qu'une estimation. Nous devons retravailler les quantités souhaitées afin de satisfaire le plus grand nombre de personnes. C'est également pour cela que certaines cuvées ont une limite de bouteilles possible. Cette réservation ne vous engage pas, et ne sera prise en compte définitivement qu'à la validation de notre proposition en retour, et à la réception de l'acompte de 20%. Nous reviendrons vers vous en janvier avec les quantités proposées à valider.</p>
+    <p>Les récoltes 2025 et 2026 ont été petites et nous n’aurons malheureusement pas assez de bouteilles pour satisfaire tout le monde. Nous vous proposons donc de réserver en priorité les cuvées de votre choix.</p>
+
+    <h2>Comment ça se passe ?</h2>
+    <ol class="liste">
+      <li>Indiquez ci-dessous les quantités souhaitées. Certaines cuvées sont limitées, afin de servir le plus grand nombre.</li>
+      <li>En janvier, nous vous enverrons une proposition, selon les disponibilités.</li>
+      <li>Vous aurez 7 jours pour la valider en versant un acompte de 20 %.</li>
+    </ol>
+    <p>Votre demande d’aujourd’hui ne vous engage pas.</p>
+
+    <h2>Retrait et livraison</h2>
+    <ul class="liste">
+      <li>Au domaine</li>
+      <li>Au salon Vins et Saveurs d’Écully, en mars</li>
+      <li>Lors de notre tournée en Île-de-France, à l’automne 2027</li>
+      <li>À Meylan, en novembre 2027</li>
+    </ul>
+    <p>Les prix affichés n’incluent pas les éventuels frais de port. Ils sont offerts à partir de 400 € TTC d’achat.</p>
     <p class="note">Cette page est réservée aux clients à qui nous l’avons adressée. Merci de ne pas la diffuser.</p>
   </section>
 
@@ -248,10 +267,28 @@
         </div>
       </fieldset>
 
+           <div class="charte">
+        <h2>Charte des ventes primeurs</h2>
+        <ol>
+          <li><strong>Notre engagement.</strong> Nous vous réservons les bouteilles confirmées, au tarif indiqué. Si nous ne pouvions pas les fournir, les sommes correspondantes vous seraient remboursées.</li>
+          <li><strong>Attribution.</strong> Vous acceptez que les quantités proposées puissent être inférieures à votre demande.</li>
+          <li><strong>Délai de réponse.</strong> Vous avez 7 jours après réception de la proposition pour la valider et verser l’acompte. Passé ce délai, les bouteilles pourront être attribuées à un autre client.</li>
+          <li><strong>Paiement.</strong> Un acompte de 20 % valide la réservation. Le solde est réglé à l’enlèvement au domaine, à l’envoi, ou à la réception en point de collecte.</li>
+          <li><strong>Désistement.</strong> L’acompte versé n’est pas remboursé, sous réserve de vos droits légaux. La commande vous est réservée et vous vous engagez à la retirer, ou à la recevoir, à la date convenue avec le domaine.</li>
+          <li><strong>Usage personnel.</strong> Les bouteilles sont destinées à être consommées ou offertes, et non revendues.</li>
+          <li><strong>Confidentialité.</strong> Ce lien ne peut être partagé qu’avec votre filleul, sans diffusion publique (réseaux sociaux, par exemple).</li>
+        </ol>
+      </div>
+
       <label class="consent">
-        <input type="checkbox" id="consent" required>
-        <span>J’accepte que mes coordonnées soient utilisées uniquement pour traiter cette demande de réservation. Elles ne sont ni transmises à des tiers ni conservées au-delà de cette campagne.</span>
+        <input type="checkbox" name="charte" required>
+        <span>J’ai lu et j’accepte la charte des ventes primeurs.</span>
       </label>
+      <label class="consent">
+        <input type="checkbox" name="fichier">
+        <span>J’accepte de figurer dans le fichier clients du domaine et de recevoir ses offres (facultatif).</span>
+      </label>
+      <p class="rgpd">Vos coordonnées servent à traiter votre réservation. Si vous cochez la seconde case, elles sont aussi conservées 3 ans après notre dernier contact pour vous adresser nos offres. Pour vous désinscrire, consulter, corriger ou supprimer vos données : domainedesvignes@orange.fr.</p>
 
       <p class="error" id="error" role="alert"></p>
       <button type="submit" class="submit" id="submitBtn">Envoyer ma demande</button>
@@ -356,7 +393,7 @@
     if (total === 0) { errorEl.textContent = "Merci d’indiquer au moins une bouteille."; return; }
     if (!prenom || !nom) { errorEl.textContent = "Merci d’indiquer votre prénom et votre nom."; return; }
     if (!/^\S+@\S+\.\S+$/.test(email)) { errorEl.textContent = "Merci de vérifier votre adresse e-mail."; return; }
-    if (!f.consent.checked) { errorEl.textContent = "Merci de cocher la case d’acceptation."; return; }
+    if (!f.charte.checked) { errorEl.textContent = "Merci d’accepter la charte des ventes primeurs."; return; }
     if (ACCESS_KEY === "VOTRE_CLE_WEB3FORMS") { errorEl.textContent = "Formulaire non configuré : la clé d’envoi est à renseigner."; return; }
 
     const recap = inputs
@@ -377,6 +414,8 @@
       "Commande souhaitée": recap,
       "Total de bouteilles": total,
       "Montant total estimé": formatEuro(montant),
+      "Charte acceptée": "Oui",
+      "Fichier clients": f.fichier.checked ? "Oui" : "Non",
       "Parrain": f.parrain.value.trim() || "—",
       "Message": f.message.value.trim() || "—"
     };
