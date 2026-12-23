@@ -253,7 +253,7 @@
         <legend>Vos vins · Millésime 2025</legend>
         <div class="card" id="wines"></div>
         <div class="total"><span>Total de bouteilles souhaitées</span><strong id="total">0</strong></div>
-        <div class="total" style="margin-top:4px"><span>Montant total estimé</span><strong id="totalEuro">0 €</strong></div>
+        <div class="total" style="margin-top:4px"><span>Montant total estimé</span><strong id="totalEuro">0,00 €</strong></div>
         <p style="font-size:.85rem; color:var(--muted); margin:6px 4px 0;">Commande minimale : 6 bouteilles (1 carton). Panachage possible.</p>
         <label class="consent" style="margin-top:16px;">
           <input type="checkbox" id="anciens" name="anciens">
@@ -349,7 +349,7 @@
 
   const escapeHtml = s => s.replace(/[&<>"]/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" }[c]));
   const plainName = v => v.italique ? v.nom + " " + v.italique : v.nom;
-  const formatEuro = n => n.toLocaleString("fr-FR", { style: "currency", currency: "EUR", minimumFractionDigits: Number.isInteger(n) ? 0 : 2 });
+  const formatEuro = n => n.toLocaleString("fr-FR", { style: "currency", currency: "EUR" });
 
   CUVEES.forEach(g => {
     const h = document.createElement("div");
