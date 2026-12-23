@@ -255,6 +255,16 @@
         <div class="total"><span>Total de bouteilles souhaitées</span><strong id="total">0</strong></div>
         <div class="total" style="margin-top:4px"><span>Montant total estimé</span><strong id="totalEuro">0 €</strong></div>
         <p style="font-size:.85rem; color:var(--muted); margin:6px 4px 0;">Commande minimale : 6 bouteilles (1 carton). Panachage possible.</p>
+        <label class="consent" style="margin-top:16px;">
+          <input type="checkbox" id="anciens" name="anciens">
+          <span>Je souhaite connaître les disponibilités en millésimes antérieurs à 2025 (hors total ci-dessus).</span>
+        </label>
+        <div id="anciensDetail" hidden>
+          <div class="field full" style="margin-bottom:8px;">
+            <label for="anciensTexte">Quelles cuvées ou quels millésimes vous intéressent ? (facultatif)</label>
+            <input type="text" id="anciensTexte" name="anciensTexte">
+          </div>
+        </div>
       </fieldset>
 
       <fieldset>
@@ -384,7 +394,10 @@
     document.getElementById("totalEuro").textContent = formatEuro(inputs.reduce((s, x) => s + (parseInt(x.input.value, 10) || 0) * x.v.prix, 0));
   }
 
-  document.getElementById("orderForm").addEventListener("submit", async e => {
+    document.getElementById("anciens").addEventListener("change", e => {
+    document.getElementById("anciensDetail").hidden = !e.target.checked;
+  });
+    document.getElementById("orderForm").addEventListener("submit", async e => {
     e.preventDefault();
     errorEl.textContent = "";
 
@@ -421,6 +434,7 @@
       "Charte acceptée": "Oui",
       "Fichier clients": f.fichier.checked ? "Oui" : "Non",
       "Parrain / marraine": f.parrain.value.trim() || "—",
+      "Millésimes antérieurs à 2025": f.anciens.checked ? "Oui – " + (f.anciensTexte.value.trim() || "non précisé") : "Non",
       "Message": f.message.value.trim() || "—"
     };
 
