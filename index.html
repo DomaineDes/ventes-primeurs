@@ -227,7 +227,7 @@
     <ol class="liste">
       <li>Indiquez ci-dessous les quantités souhaitées. Certaines cuvées sont limitées, afin de servir le plus grand nombre.</li>
       <li>Une fois toutes les demandes reçues, nous reviendrons vers vous dans les plus brefs délais avec une proposition.</li>
-      <li>Vous aurez 7 jours à compter de sa réception pour la valider et nous verser un acompte de 20%.</li>
+      <li>Vous aurez 7 jours à compter de sa réception pour la valider et nous verser un acompte de 20 %.</li>
     </ol>
     <p><strong>Votre demande d’aujourd’hui ne vous engage pas.</strong></p>
 
@@ -237,9 +237,10 @@
       <li>Au salon Vins et Saveurs d’Écully, en mars 2027</li>
       <li>Lors de notre tournée en Île-de-France, à l’automne 2027</li>
       <li>À Meylan, en novembre 2027</li>
+      <li>Livraison à domicile</li>
     </ul>
-    <p>Les prix affichés n’incluent pas les éventuels frais de port.</p>
-    <p>Ils sont offerts à partir de 400 € TTC d’achat.</p>
+        <p>Commande minimale : 1 carton de 6 bouteilles. Panachage possible. En cas de livraison à domicile, les bouteilles sont expédiées uniquement par cartons de 6.</p>
+        <p>Les prix affichés n’incluent pas les éventuels frais de port, offerts à partir de 400 € TTC d’achat.</p>
   </section>
 
   <hr class="rule">
@@ -253,6 +254,7 @@
         <div class="card" id="wines"></div>
         <div class="total"><span>Total de bouteilles souhaitées</span><strong id="total">0</strong></div>
         <div class="total" style="margin-top:4px"><span>Montant total estimé</span><strong id="totalEuro">0 €</strong></div>
+        <p style="font-size:.85rem; color:var(--muted); margin:6px 4px 0;">Commande minimale : 6 bouteilles (1 carton). Panachage possible.</p>
       </fieldset>
 
       <fieldset>
@@ -262,11 +264,8 @@
           <div class="field"><label for="nom">Nom</label><input type="text" id="nom" name="nom" autocomplete="family-name" required></div>
           <div class="field"><label for="email">E-mail</label><input type="email" id="email" name="email" autocomplete="email" required></div>
           <div class="field"><label for="tel">Téléphone</label><input type="tel" id="tel" name="telephone" autocomplete="tel"></div>
+          <div class="field full"><label for="parrain">Nom de votre parrain ou marraine (facultatif)</label><input type="text" id="parrain" name="parrain" autocomplete="off"></div>
           <div class="field full"><label for="message">Un message, une précision ? (facultatif)</label><textarea id="message" name="message"></textarea></div>
-          <div class="field full">
-  <label for="parrain">Nom de votre parrain ou marraine (facultatif)</label>
-  <input type="text" id="parrain" name="parrain" autocomplete="off">
-</div>
         </div>
       </fieldset>
 
@@ -275,6 +274,7 @@
         <ol>
           <li><strong>Notre engagement.</strong> Nous vous réservons les bouteilles confirmées, au tarif indiqué. Si nous ne pouvions pas les fournir, les sommes correspondantes vous seraient remboursées.</li>
           <li><strong>Attribution.</strong> Vous acceptez que les quantités proposées puissent être inférieures à votre demande.</li>
+          <li><strong>Quantités.</strong> La commande minimale est d’un carton de 6 bouteilles. En cas d’envoi depuis le domaine, les bouteilles sont expédiées uniquement par cartons de 6. Panachage possible.</li>
           <li><strong>Délai de réponse.</strong> Vous avez 7 jours après réception de la proposition pour la valider et verser l’acompte. Passé ce délai, les bouteilles pourront être attribuées à un autre client.</li>
           <li><strong>Paiement.</strong> Un acompte de 20 % valide la réservation. Le solde est réglé à l’enlèvement au domaine, à l’envoi, ou à la réception en point de collecte.</li>
           <li><strong>Désistement et rétractation.</strong> En cas de désistement, l’acompte versé n’est pas remboursé, sauf exercice du droit légal de rétractation (14 jours à compter de la réception des bouteilles). La commande vous est réservée et vous vous engagez à la retirer, ou à la recevoir, à la date convenue avec le domaine.</li>
@@ -394,10 +394,10 @@
     const email = f.email.value.trim();
     const total = +totalEl.textContent;
 
-    if (total === 0) { errorEl.textContent = "Merci d’indiquer au moins une bouteille."; return; }
+    if (total < 6) { errorEl.textContent = "La commande minimale est d’un carton de 6 bouteilles. Panachage possible."; return; }
     if (!prenom || !nom) { errorEl.textContent = "Merci d’indiquer votre prénom et votre nom."; return; }
     if (!/^\S+@\S+\.\S+$/.test(email)) { errorEl.textContent = "Merci de vérifier votre adresse e-mail."; return; }
-    if (!f.charte.checked) { errorEl.textContent = "Merci d’accepter la charte des ventes primeurs."; return; }
+    if (!f.charte.checked) { errorEl.textContent = "Merci d’accepter la charte des Ventes Primeurs."; return; }
     if (ACCESS_KEY === "VOTRE_CLE_WEB3FORMS") { errorEl.textContent = "Formulaire non configuré : la clé d’envoi est à renseigner."; return; }
 
     const recap = inputs
@@ -409,7 +409,7 @@
 
     const payload = {
       access_key: ACCESS_KEY,
-      subject: "Ventes Primeurs – Millésime 2025 - " + prenom + " " + nom + " (" + total + " bouteille" + (total > 1 ? "s" : "") + ")",
+      subject: "Ventes Primeurs – Millésime 2025 – " + prenom + " " + nom + " (" + total + " bouteille" + (total > 1 ? "s" : "") + ")",
       from_name: "Réservation Ventes Primeurs",
       botcheck: f.botcheck.value,
       "Nom": prenom + " " + nom,
